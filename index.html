@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pl" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>h3lo.visual: rolki, filmy i zdjęcia aut w Wielkopolsce</title>
+<meta name="description" content="Filmowiec i fotograf motoryzacyjny z Wielkopolski. Pionowe rolki, filmy 4K i zdjęcia dla właścicieli aut, dealerów, wypożyczalni i studiów detailingu.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#0d0d0e">
+<meta property="og:title" content="h3lo.visual: rolki i filmy o autach">
+<meta property="og:description" content="Rolki, filmy 4K i zdjęcia aut dla właścicieli, dealerów i studiów w Wielkopolsce.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- canonical: add once the domain exists -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230d0d0e'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ff3b1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0e; --bg2:#151517; --ink:#f3f1ec; --muted:#a3a19b; --line:rgba(243,241,236,.14);
+  --red:#ff3b1f; --red-ink:#0d0d0e;
+  --nav:72px; --padt:120px; --padb:72px; --gut:80px; --gap:24px;
+  --disp:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (max-width:1023px){:root{--gut:48px}}
+@media (max-width:639px){:root{--nav:56px;--padt:96px;--padb:48px;--gut:24px;--gap:12px}}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:0;scroll-behavior:auto;background:var(--bg);color-scheme:dark;-webkit-tap-highlight-color:transparent}
+a,button,.card{touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--disp);font-stretch:100%;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(100% - 2*var(--gut),1280px);margin-inline:auto;position:relative;z-index:1}
+.skip-link{position:absolute;left:0;top:12px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;background:var(--red);color:var(--red-ink);padding:12px 16px;font-weight:600;z-index:30}
+.skip-link:focus{clip-path:none;width:auto;height:auto;overflow:visible}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+
+/* type: expanded and heavy, on purpose */
+h1,h2,h3{text-wrap:balance;font-family:var(--disp);font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.4vw,84px)}
+h2{font-size:clamp(32px,3.9vw,60px)}
+h2 .muted{display:block;font-weight:500;font-stretch:100%;text-transform:none;letter-spacing:-.01em;font-size:clamp(18px,1.5vw,22px);line-height:1.4;margin-top:20px;max-width:56ch}
+h3{font-size:20px;line-height:1.1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px;font:600 16px/1 var(--disp);font-stretch:110%;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .18s var(--ease),background .18s,color .18s}
+.btn--primary{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary:hover{background:#ff5a42;border-color:#ff5a42}
+.btn:not(.btn--primary):hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:18px;height:18px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease)}
+.link:hover{background-size:100% 2px}
+
+/* nav */
+header.nav{position:fixed;inset:0 0 auto;height:var(--nav);background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+header.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;font:850 20px/1 var(--disp);font-stretch:125%;text-decoration:none;text-transform:lowercase;letter-spacing:-.02em}
+.logo .dot{margin-right:10px}
+.nav__links{display:flex;gap:28px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav__links a{font:500 15px/1 var(--disp);text-decoration:none;padding:14px 0}
+.nav__toggle{display:none;margin-left:auto;width:44px;height:44px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.nav__toggle span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+@media (max-width:1023px){
+  .nav__links{display:none}
+  .nav__toggle{display:block;margin-left:0}
+  header.nav .btn{margin-left:auto}
+  .nav.is-open .nav__links{display:flex;position:fixed;inset:var(--nav) 0 0;background:var(--bg);flex-direction:column;gap:0;padding:24px var(--gut)}
+  .nav.is-open .nav__links a{display:block;font:850 32px/1 var(--disp);font-stretch:125%;text-transform:uppercase;padding:16px 0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:639px){header.nav .btn{display:none}.nav__toggle{margin-left:auto!important}}
+
+/* sections: one or two screens each */
+main>section,footer.closing{position:relative;min-height:calc(var(--h,1)*100svh);padding:var(--padt) 0 var(--padb)}
+main>section+section,footer.closing{border-top:0}
+.alt{background:var(--bg2)}
+.head{margin-bottom:48px}
+.head .sub{color:var(--muted);font-size:clamp(18px,1.5vw,22px);line-height:1.4;margin:20px 0 0;max-width:56ch}
+@media (max-width:639px){.head{margin-bottom:32px}}
+
+/* hero */
+.hero{padding:0!important;height:100svh;min-height:560px!important;overflow:hidden;display:flex;align-items:flex-end}
+.hero__film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,14,.55) 0,rgba(13,13,14,0) 28%,rgba(13,13,14,0) 45%,rgba(13,13,14,.92) 100%);pointer-events:none}
+.hero .wrap{padding-bottom:64px;z-index:2}
+.hero h1{max-width:18ch}
+.hero__lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:52ch;margin:24px 0 32px}
+.vf{position:absolute;inset:calc(var(--nav) + 16px) 24px 16px;z-index:2;pointer-events:none}
+.vf i{position:absolute;width:28px;height:28px;border:2px solid var(--ink);opacity:.8}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.hud{position:absolute;top:calc(var(--nav) + 40px);left:0;right:0;z-index:3}
+.hud .wrap{display:flex;justify-content:space-between;align-items:center}
+.rec .dot{animation:rec 1.2s steps(2,end) infinite}
+@keyframes rec{50%{opacity:.15}}
+.hud .rec{background:rgba(13,13,14,.6);padding:12px 14px;border:1px solid var(--line)}
+@media (max-width:399px){.hud .rec{display:none}.hud .wrap{justify-content:flex-end}}
+.hud button{pointer-events:auto;background:rgba(13,13,14,.6);border:1px solid var(--line);color:var(--ink);height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.facts{display:flex;gap:40px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.facts b{display:block;font:850 28px/1 var(--disp);font-stretch:125%}
+@media (max-width:639px){
+  .hero::after{background:linear-gradient(180deg,rgba(13,13,14,.6) 0,rgba(13,13,14,.2) 22%,rgba(13,13,14,.88) 48%,rgba(13,13,14,.96) 100%)}
+  .hero .wrap{padding-bottom:32px}
+  .facts{gap:20px;flex-wrap:wrap}.facts b{font-size:22px}
+  .btn-row .btn{width:100%;justify-content:center}
+  .vf{display:none}
+}
+
+/* video cards */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.card{position:relative;display:block;width:100%;padding:0;border:0;background:#000;color:var(--ink);cursor:pointer;overflow:hidden;text-align:left;transition:transform .25s var(--ease)}
+.card:hover{transform:translateY(-2px)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .3s}
+.card:hover img,.card:hover video{transform:scale(1.03)}
+.card video{opacity:0}
+.card.is-playing video{opacity:1}
+.card__tag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(13,13,14,.72);padding:6px 8px}
+.card__play{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .2s var(--ease)}
+.card:hover .card__play{transform:scale(1.1)}
+.card__play svg{width:16px;height:16px;margin-left:2px;fill:var(--red-ink)}
+.card::before{content:"";position:absolute;inset:0;border:2px solid var(--red);z-index:3;opacity:0;transition:opacity .2s}
+.card:hover::before,.card:focus-visible::before{opacity:1}
+.reel{grid-column:span 3;aspect-ratio:9/16}
+.film{grid-column:span 6;aspect-ratio:2.39/1}
+.ph{aspect-ratio:3/4}.ph--s{grid-column:span 3}.ph--l{grid-column:span 4}
+.scr1{min-height:100svh}
+#photos .scr1+.grid{margin-top:0}
+.player img{max-width:100%;max-height:calc(100svh - 120px);display:none}
+.player.is-img img{display:block}.player.is-img video{display:none}
+.g-rows{row-gap:var(--padt)}
+#clients .head{margin-bottom:24px}
+@media (max-width:639px){#process{--h:2}#films .head .sub{display:none}#photos .ph--l:last-child{grid-column:span 12}#clients .head .sub{display:none}}
+@media (min-width:640px) and (max-width:1023px){#reels{--h:1!important}#photos{--h:1!important}#films{--h:2}#films .film{grid-column:span 12}#reels .g-rows{row-gap:var(--gap)}#clients{--h:2}#clients .reel{grid-column:span 6}}
+@media (max-width:1023px){.scr1{min-height:0;margin-bottom:var(--gap)}}
+@media (max-width:639px){.reel,.ph{grid-column:span 6}.film{grid-column:span 12}.g-rows{row-gap:var(--gap)}}
+
+/* clients */
+.clients-list{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.clients-list li{border-top:2px solid var(--red);padding-top:12px}
+.clients-list b{display:block;font:700 18px/1.3 var(--disp);font-stretch:110%;text-transform:uppercase}
+.clients-list span{color:var(--muted);font-size:16px}
+@media (max-width:1023px){.clients-list{grid-template-columns:repeat(2,1fr)}}
+
+/* process */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.steps li{border-top:1px solid var(--line);padding-top:24px}
+.steps .n{font:850 48px/.9 var(--disp);font-stretch:125%;color:var(--red);display:block;margin-bottom:24px}
+.steps p{margin:12px 0 0;color:var(--ink);opacity:.88;max-width:34ch}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:64px}
+.kit span{border:1px solid var(--line);padding:10px 14px}
+@media (max-width:1023px){.steps{grid-template-columns:repeat(2,1fr);row-gap:40px}}
+@media (max-width:639px){.steps{grid-template-columns:1fr;row-gap:24px}.steps .n{font-size:40px;margin-bottom:8px}.kit{margin-top:40px}}
+
+/* type moment */
+.shout{display:flex;align-items:center;overflow:hidden;background:var(--red);color:var(--red-ink);isolation:isolate}
+.shout .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(1.5);mix-blend-mode:multiply;opacity:.55;z-index:0}
+.shout .wrap{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--padt) - var(--padb))}
+.shout h2{font-size:min(14.5vw,21svh);line-height:.86;letter-spacing:-.04em}
+.shout .w{display:block}
+.shout h2 .muted{color:var(--red-ink);font-size:clamp(18px,1.6vw,24px)}
+.shout .w{transform:translateY(40%);opacity:0;transition:transform .7s var(--ease),opacity .7s}
+.shout.is-in .w{transform:none;opacity:1}
+.shout.is-in .w:nth-child(2){transition-delay:.08s}.shout.is-in .w:nth-child(3){transition-delay:.16s}
+
+/* closing */
+.closing .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);row-gap:64px}
+.close__text{grid-column:1/span 5}
+.close__text p{font-size:18px;max-width:40ch;margin:24px 0}
+.close__contacts{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:4px}
+.close__contacts a{display:inline-block;padding:10px 0;font:600 18px/1.2 var(--disp);font-stretch:110%;text-transform:uppercase}
+form.book{grid-column:7/span 6;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-content:start}
+.field{display:grid;gap:6px}
+.field--wide{grid-column:1/-1}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea{height:48px;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:16px var(--disp);padding:0 2px;border-radius:0}
+.field textarea{height:96px;padding-top:12px;resize:vertical}
+.field select{background:var(--bg);color:var(--ink)}
+.field select option{background:var(--bg);color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--red)}
+.field__error{color:#ff8a78;font-size:14px;min-height:0}
+.form__foot{grid-column:1/-1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.form__status{margin:0;color:var(--muted);font-size:14px}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.legal a{text-decoration:none}
+@media (max-width:1023px){.close__text,form.book{grid-column:1/-1}}
+@media (max-width:639px){form.book{grid-template-columns:1fr}.form__foot .btn{width:100%;justify-content:center}}
+
+/* player */
+dialog.player{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100svh;margin:0}
+dialog.player{overscroll-behavior:contain}
+dialog.player::backdrop{background:rgba(5,5,6,.94)}
+.player__in{width:100%;height:100%;display:grid;place-items:center;padding:72px 24px 24px}
+.player video{max-width:100%;max-height:calc(100svh - 120px);background:#000}
+.player__close{position:fixed;top:16px;right:16px;width:48px;height:48px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 22px/1 var(--disp);cursor:pointer}
+.player__title{position:fixed;top:28px;left:24px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .shout .w{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<!-- kind: service (ludzie zatrudniają filmowca motoryzacyjnego) · look: dark, expanded heavy type, one red accent, viewfinder HUD, on the client's ask for an aggressive design -->
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#top">Przejdź do treści</a>
+    <a class="logo" translate="no" href="#top" aria-label="h3lo.visual, do góry"><span class="dot"></span>h3lo.visual</a>
+    <ul class="nav__links" id="menu">
+      <li><a class="link" href="#reels">Rolki</a></li>
+      <li><a class="link" href="#films">Filmy</a></li>
+      <li><a class="link" href="#photos">Zdjęcia</a></li>
+      <li><a class="link" href="#clients">Klienci</a></li>
+      <li><a class="link" href="#process">Proces</a></li>
+    </ul>
+    <a class="btn btn--primary" href="#book">Umów sesję</a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" data-enter>
+    <video class="hero__film" id="heroFilm" src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hud">
+      <div class="wrap">
+        <span class="mono rec"><span class="dot"></span>Rec <span id="tc">00:00:00:00</span></span>
+        <button type="button" class="mono" id="heroPause" aria-pressed="false">Pauza</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="mono"><span class="dot"></span>Filmowiec i fotograf motoryzacyjny · Wielkopolska</p>
+      <h1>Rolki i filmy o autach, które uderzają</h1>
+      <p class="hero__lead">Kręcę i montuję pionowe rolki, filmy 4K i zdjęcia dla właścicieli aut, dealerów, wypożyczalni i studiów detailingu. Canon, dron DJI, kolor w DaVinci Resolve, montaż pod rytm.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#book">Umów sesję <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#reels">Zobacz rolki</a>
+      </div>
+      <div class="facts">
+        <div><b>4 lata</b><span class="mono muted">doświadczenia w motoryzacji</span></div>
+        <div><b>4K</b><span class="mono muted">mastery</span></div>
+        <div><b>9:16 + 16:9</b><span class="mono muted">każdy format</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reels" style="--h:2">
+    <div class="wrap">
+      <div class="head"><h2>Rolki</h2><p class="sub">Pionowe, od 8 do 30 sekund, pod Instagram i TikTok. Najedź, żeby zobaczyć podgląd, kliknij, żeby włączyć dźwięk.</p></div>
+      <div class="grid g-rows">
+        <button class="card reel" data-src="media/bmw7-sunset.mp4" data-title="BMW 7 · zachód słońca"><img width="720" height="1280" src="media/bmw7-sunset.jpg" alt="Czarne BMW serii 7 pod zachodzące słońce" loading="lazy"><span class="card__tag mono">BMW 7 · zachód słońca</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/bmw7-night.mp4" data-title="BMW 7 · noc"><img width="720" height="1280" src="media/bmw7-night.jpg" alt="BMW serii 7 nocą na stacji paliw" loading="lazy"><span class="card__tag mono">BMW 7 · noc</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/gtr-rail.mp4" data-title="Nissan GT-R"><img width="720" height="1280" src="media/gtr-rail.jpg" alt="Szary Nissan GT-R przy przejeździe kolejowym" loading="lazy"><span class="card__tag mono">Nissan GT-R</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/c43-garage.mp4" data-title="AMG C43 · parking"><img width="720" height="1280" src="media/c43-garage.jpg" alt="Mercedes-AMG C43 na podziemnym parkingu" loading="lazy"><span class="card__tag mono">AMG C43 · parking</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/bmw7-cathedral.mp4" data-title="BMW 7 · stare miasto"><img width="720" height="1280" src="media/bmw7-cathedral.jpg" alt="BMW serii 7 przed katedrą z czerwonej cegły" loading="lazy"><span class="card__tag mono">BMW 7 · stare miasto</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/peugeot-308.mp4" data-title="Peugeot 308 · stacja"><img width="720" height="1280" src="media/peugeot-308.jpg" alt="Czarny Peugeot 308 pod wiatą stacji" loading="lazy"><span class="card__tag mono">Peugeot 308 · stacja</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/cle-detailing.mp4" data-title="Mercedes CLE · detailing"><img width="720" height="1280" src="media/cle-detailing.jpg" alt="Czerwony Mercedes CLE pod heksagonalnym oświetleniem" loading="lazy"><span class="card__tag mono">Mercedes CLE · detailing</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/mercedes-ppf.mp4" data-title="Mercedes CLE · pełne PPF"><img width="720" height="1280" src="media/mercedes-ppf.jpg" alt="Mercedes CLE w studiu po oklejeniu folią PPF" loading="lazy"><span class="card__tag mono">Mercedes CLE · pełne PPF</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" class="alt">
+    <div class="wrap">
+      <div class="head"><h2>Filmy</h2><p class="sub">Poziome, kinowe cięcia na YouTube i ekrany w salonach.</p></div>
+      <div class="grid">
+        <button class="card film" data-src="media/gtr-poland.mp4" data-title="GT-R · Wielkopolska"><img width="1280" height="720" src="media/gtr-poland.jpg" alt="Nissan GT-R na brukowanym podjeździe między żywopłotami" loading="lazy"><span class="card__tag mono">GT-R · Wielkopolska</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card film" data-src="media/infiniti-g37.mp4" data-title="Infiniti G37"><img width="1280" height="720" src="media/infiniti-g37.jpg" alt="Srebrne Infiniti G37 coupe na leśnej drodze" loading="lazy"><span class="card__tag mono">Infiniti G37</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card film" data-src="media/night-model.mp4" data-title="Noc · z Dianą"><img width="1280" height="720" src="media/night-model.jpg" alt="Modelka idzie w stronę auta na ciemnym parkingu" loading="lazy"><span class="card__tag mono">Noc · z Dianą</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card film" data-src="media/moto-cinematic.mp4" data-title="Motocykl · kinowo"><img width="1280" height="720" src="media/moto-cinematic.jpg" alt="Motocykl sportowy i motocyklista na belach siana o zmierzchu" loading="lazy"><span class="card__tag mono">Motocykl · kinowo</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos" style="--h:2">
+    <div class="wrap">
+      
+      <div class="scr1"><div class="head"><h2>Zdjęcia</h2><p class="sub">Sesje na sprzedaż i na Instagram. Tu Mercedes CLE w pełnej folii PPF ze studia Space Detailing.</p></div><div class="grid">
+        <button class="card ph ph--s" data-img="media/photo/cle-1.jpg" data-title="Mercedes CLE · zdjęcie 1"><img width="1080" height="1440" src="media/photo/cle-1.jpg" alt="Mercedes CLE z przodu pod heksagonalnymi lampami" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/cle-2.jpg" data-title="Mercedes CLE · zdjęcie 2"><img width="1080" height="1440" src="media/photo/cle-2.jpg" alt="Mercedes CLE na wprost w studiu Space Detailing" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/cle-3.jpg" data-title="Mercedes CLE · zdjęcie 3"><img width="1080" height="1440" src="media/photo/cle-3.jpg" alt="Maska i grill Mercedesa CLE z odbiciem lamp" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/cle-4.jpg" data-title="Mercedes CLE · zdjęcie 4"><img width="1080" height="1440" src="media/photo/cle-4.jpg" alt="Lusterko i błotnik Mercedesa CLE" loading="lazy"></button>
+      </div></div>
+      <div class="grid">
+        <button class="card ph ph--l" data-img="media/photo/cle-5.jpg" data-title="Mercedes CLE · zdjęcie 5"><img width="1080" height="1440" src="media/photo/cle-5.jpg" alt="Mercedes CLE z boku za szklaną ścianą" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/cle-6.jpg" data-title="Mercedes CLE · zdjęcie 6"><img width="1080" height="1440" src="media/photo/cle-6.jpg" alt="Tył Mercedesa CLE z wydechami" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/cle-7.jpg" data-title="Mercedes CLE · zdjęcie 7"><img width="1080" height="1440" src="media/photo/cle-7.jpg" alt="Mercedes CLE od tyłu pod kątem" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="alt">
+    <div class="wrap">
+      <div class="head"><h2>Klienci</h2><p class="sub">Dealerzy, wypożyczalnie i prywatni sprzedawcy. Auto sprzedaje się szybciej, gdy widać je w ruchu.</p></div>
+      <div class="grid">
+        <button class="card reel" data-src="media/kia-sportage.mp4" data-title="Kia Sportage · dealer"><img width="720" height="1280" src="media/kia-sportage.jpg" alt="Niebieska Kia Sportage na kostce brukowej" loading="lazy"><span class="card__tag mono">Kia Sportage · dealer</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/peugeot-3008.mp4" data-title="Peugeot 3008 · sprzedaż"><img width="720" height="1280" src="media/peugeot-3008.jpg" alt="Srebrny Peugeot 3008 z przodu" loading="lazy"><span class="card__tag mono">Peugeot 3008 · sprzedaż</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/peugeot-2008.mp4" data-title="Peugeot 2008 · sprzedaż"><img width="720" height="1280" src="media/peugeot-2008.jpg" alt="Biały Peugeot 2008 z jesiennymi drzewami" loading="lazy"><span class="card__tag mono">Peugeot 2008 · sprzedaż</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card reel" data-src="media/mclaren-gt.mp4" data-title="McLaren GT · wynajem"><img width="720" height="1280" src="media/mclaren-gt.jpg" alt="McLaren GT na wiejskiej drodze z cennikiem wynajmu" loading="lazy"><span class="card__tag mono">McLaren GT · wynajem</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head"><h2>Proces</h2><p class="sub">Od pierwszej wiadomości do pliku na Twoim telefonie.</p></div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Plan</h3><p>Wybieramy miejsce, porę dnia i klimat: złota godzina, nocne światła albo czyste studio.</p></li>
+        <li><span class="n">02</span><h3>Nagranie</h3><p>Canon w C-Log3 pod korekcję koloru, dron DJI do dużych ujęć, ujęcia w ruchu na drodze.</p></li>
+        <li><span class="n">03</span><h3>Kolor i montaż</h3><p>Kolor w DaVinci Resolve, montaż w Premiere Pro, napisy w After Effects, muzyka dobrana do auta.</p></li>
+        <li><span class="n">04</span><h3>Oddanie</h3><p>Master 4K do publikacji i lekka kopia, żeby najpierw obejrzeć wszystko na telefonie.</p></li>
+      </ol>
+      <div class="kit mono" aria-label="Sprzęt i programy">
+        <span>Canon C-Log3</span><span>Dron DJI</span><span>DaVinci Resolve Studio</span><span>Premiere Pro</span><span>After Effects</span><span>Topaz upscale</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shout" id="hello">
+    <img class="layer" src="media/shout.jpg" width="1920" height="1080" alt="" aria-hidden="true">
+    <div class="wrap">
+      <h2><span class="w">h3lo</span> <span class="w">or</span> <span class="w">hello?</span><span class="muted">Obojętnie. Napisz albo zadzwoń i powiedz, jakie to auto.</span></h2>
+    </div>
+  </section>
+</main>
+
+<footer class="closing" id="book">
+  <div class="wrap">
+    <div class="close__text">
+      <h2>Umów sesję</h2>
+      <p>Napisz, jakie to auto, gdzie stoi i czego potrzebujesz. Odpiszę z terminem i planem.</p>
+      <ul class="close__contacts">
+        <li><a class="link" href="tel:+48796764404">Tel. +48&nbsp;796&nbsp;764&nbsp;404</a></li>
+        <li><a class="link" href="https://www.instagram.com/h3lo.visual/" rel="noopener" target="_blank">Instagram @h3lo.visual</a></li>
+        <li><a class="link" href="https://www.threads.com/@h3lo.visual" rel="noopener" target="_blank">Threads @h3lo.visual</a></li>
+        <li class="mono muted" style="padding-top:12px">Wielkopolska, Polska</li>
+      </ul>
+    </div>
+    <form class="book" action="mailto:hello@h3lo.example" method="post" enctype="text/plain" novalidate>
+      <div class="field"><label for="f-name">Imię</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="field__error" id="e-name"></span></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email"><span class="field__error" id="e-email"></span></div>
+      <div class="field"><label for="f-car">Auto</label><input id="f-car" name="car" required aria-describedby="e-car"><span class="field__error" id="e-car"></span></div>
+      <div class="field"><label for="f-type">Czego potrzebujesz</label><select id="f-type" name="type"><option>Pionowa rolka</option><option>Poziomy film</option><option>Film na sprzedaż</option><option>Zdjęcia</option><option>Jeszcze nie wiem</option></select></div>
+      <div class="field field--wide"><label for="f-msg">Coś jeszcze</label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="form__foot">
+        <button class="btn btn--primary" type="submit">Umów sesję</button>
+        <p class="form__status" role="status" data-form-status>Zwykle odpisuję w ciągu dnia.</p>
+      </div>
+    </form>
+    <div class="legal">
+      <span>© 2026 h3lo.visual</span>
+      <a class="link" href="#top">Do góry</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="player" aria-label="Odtwarzacz">
+  <div class="player__in">
+    <span class="player__title mono"></span>
+    <button class="player__close" type="button" aria-label="Zamknij">×</button>
+    <video controls playsinline></video>
+    <img alt="">
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover)').matches;
+
+  // hero film + timecode
+  const film = document.getElementById('heroFilm'), tc = document.getElementById('tc'), pause = document.getElementById('heroPause');
+  const setBtn = () => { pause.textContent = film.paused ? 'Odtwórz' : 'Pauza'; pause.setAttribute('aria-pressed', film.paused); };
+  if (!reduce) film.play().catch(() => {});
+  film.addEventListener('play', setBtn); film.addEventListener('pause', setBtn); setBtn();
+  pause.addEventListener('click', () => film.paused ? film.play() : film.pause());
+  const pad = n => String(n).padStart(2, '0');
+  film.addEventListener('timeupdate', () => { const t = film.currentTime; tc.textContent = `00:00:${pad(Math.floor(t))}:${pad(Math.floor((t % 1) * 30))}`; });
+
+  // menu
+  const nav = document.querySelector('header.nav'), tog = nav.querySelector('.nav__toggle');
+  tog.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); tog.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); tog.setAttribute('aria-expanded', false); }));
+
+  // cards: muted preview on hover, full player on click
+  const dlg = document.querySelector('dialog.player'), pv = dlg.querySelector('video'), pt = dlg.querySelector('.player__title'), pi = dlg.querySelector('img');
+  document.querySelectorAll('.card').forEach(card => {
+    if (hover && !reduce && card.dataset.src) {
+      let v;
+      card.addEventListener('mouseenter', () => {
+        if (!v) { v = document.createElement('video'); Object.assign(v, { src: card.dataset.src, muted: true, loop: true, playsInline: true }); v.setAttribute('aria-hidden', 'true'); card.prepend(v); }
+        v.currentTime = 0; v.play().then(() => card.classList.add('is-playing')).catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => { card.classList.remove('is-playing'); v && v.pause(); });
+    }
+    card.setAttribute('aria-label', (card.dataset.img ? 'Powiększ ' : 'Odtwórz ') + card.dataset.title);
+    card.addEventListener('click', () => {
+      pt.textContent = card.dataset.title;
+      if (card.dataset.img) { dlg.classList.add('is-img'); pi.src = card.dataset.img; pi.alt = card.querySelector('img').alt; dlg.showModal(); }
+      else { dlg.classList.remove('is-img'); pv.src = card.dataset.src; dlg.showModal(); pv.muted = false; pv.play().catch(() => {}); }
+      film.pause();
+    });
+  });
+  const close = () => dlg.close();
+  dlg.querySelector('.player__close').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('player__in')) close(); });
+  dlg.addEventListener('close', () => { if (dlg.open) return; pv.pause(); pv.removeAttribute('src'); pv.load(); if (!reduce) film.play().catch(() => {}); });
+
+  // the one dealt moment: the shout words rise once when the section arrives
+  const shout = document.querySelector('.shout');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { shout.classList.add('is-in'); o.disconnect(); } }), { threshold: .4 }).observe(shout);
+
+  // form: errors under fields on submit; mailto stand-in shows no success line
+  const form = document.querySelector('form.book'), status = form.querySelector('[data-form-status]');
+  form.addEventListener('submit', e => {
+    const bad = [];
+    const check = (id, ok, msg) => { const f = form.querySelector('#f-' + id), er = form.querySelector('#e-' + id); f.setAttribute('aria-invalid', !ok); er.textContent = ok ? '' : msg; if (!ok) bad.push(f); };
+    check('name', form.name.value.trim(), 'Wpisz swoje imię');
+    check('email', /\S+@\S+\.\S+/.test(form.email.value), 'Wpisz adres e-mail z @');
+    check('car', form.car.value.trim(), 'Wpisz markę i model');
+    if (bad.length) { e.preventDefault(); bad[0].focus(); status.textContent = 'Popraw pola: ' + bad.length; }
+  });
+})();
+</script>
+</body>
+</html>
