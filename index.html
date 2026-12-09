@@ -137,7 +137,7 @@ main>section+section,footer.closing{border-top:0}
 .film{grid-column:span 6;aspect-ratio:2.39/1}
 .ph{aspect-ratio:3/4}.ph--s{grid-column:span 3}.ph--l{grid-column:span 4}
 .scr1{min-height:100svh}
-#photos .scr1+.grid{margin-top:0}
+#photos .scr1+.grid{margin-top:0}#photos .grid+.grid{margin-top:var(--gap)}
 .player img{max-width:100%;max-height:calc(100svh - 120px);display:none}
 .player.is-img img{display:block}.player.is-img video{display:none}
 .g-rows{row-gap:var(--padt)}
@@ -279,7 +279,7 @@ dialog.player::backdrop{background:rgba(5,5,6,.94)}
       <div class="grid">
         <button class="card film" data-src="media/gtr-poland.mp4" data-title="GT-R · Wielkopolska"><img width="1280" height="720" src="media/gtr-poland.jpg" alt="Nissan GT-R na brukowanym podjeździe między żywopłotami" loading="lazy"><span class="card__tag mono">GT-R · Wielkopolska</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
         <button class="card film" data-src="media/infiniti-g37.mp4" data-title="Infiniti G37"><img width="1280" height="720" src="media/infiniti-g37.jpg" alt="Srebrne Infiniti G37 coupe na leśnej drodze" loading="lazy"><span class="card__tag mono">Infiniti G37</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
-        <button class="card film" data-src="media/night-model.mp4" data-title="Noc · z Dianą"><img width="1280" height="720" src="media/night-model.jpg" alt="Modelka idzie w stronę auta na ciemnym parkingu" loading="lazy"><span class="card__tag mono">Noc · z Dianą</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
+        <button class="card film" data-src="media/night-model.mp4" data-title="Sesja nocna"><img width="1280" height="720" src="media/night-model.jpg" alt="Modelka idzie w stronę auta na ciemnym parkingu" loading="lazy"><span class="card__tag mono">Sesja nocna</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
         <button class="card film" data-src="media/moto-cinematic.mp4" data-title="Motocykl · kinowo"><img width="1280" height="720" src="media/moto-cinematic.jpg" alt="Motocykl sportowy i motocyklista na belach siana o zmierzchu" loading="lazy"><span class="card__tag mono">Motocykl · kinowo</span><span class="card__play"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></button>
       </div>
     </div>
@@ -288,16 +288,21 @@ dialog.player::backdrop{background:rgba(5,5,6,.94)}
   <section id="photos" style="--h:2">
     <div class="wrap">
       
-      <div class="scr1"><div class="head"><h2>Zdjęcia</h2><p class="sub">Sesje na sprzedaż i na Instagram. Tu Mercedes CLE w pełnej folii PPF ze studia Space Detailing.</p></div><div class="grid">
-        <button class="card ph ph--s" data-img="media/photo/cle-1.jpg" data-title="Mercedes CLE · zdjęcie 1"><img width="1080" height="1440" src="media/photo/cle-1.jpg" alt="Mercedes CLE z przodu pod heksagonalnymi lampami" loading="lazy"></button>
-        <button class="card ph ph--s" data-img="media/photo/cle-2.jpg" data-title="Mercedes CLE · zdjęcie 2"><img width="1080" height="1440" src="media/photo/cle-2.jpg" alt="Mercedes CLE na wprost w studiu Space Detailing" loading="lazy"></button>
-        <button class="card ph ph--s" data-img="media/photo/cle-3.jpg" data-title="Mercedes CLE · zdjęcie 3"><img width="1080" height="1440" src="media/photo/cle-3.jpg" alt="Maska i grill Mercedesa CLE z odbiciem lamp" loading="lazy"></button>
-        <button class="card ph ph--s" data-img="media/photo/cle-4.jpg" data-title="Mercedes CLE · zdjęcie 4"><img width="1080" height="1440" src="media/photo/cle-4.jpg" alt="Lusterko i błotnik Mercedesa CLE" loading="lazy"></button>
+      <div class="scr1"><div class="head"><h2>Zdjęcia</h2><p class="sub">Sesje na sprzedaż i na Instagram: studio detailingu, leśne drogi, tor i nocne parkingi.</p></div><div class="grid">
+        <button class="card ph ph--s" data-img="media/photo/p01.jpg" data-title="Mercedes-AMG CLE · detailing"><img width="1080" height="1440" src="media/photo/p01.jpg" alt="Czerwony Mercedes-AMG CLE pod heksagonalnymi lampami" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/p02.jpg" data-title="BMW M3 · śnieg"><img width="1080" height="1440" src="media/photo/p02.jpg" alt="Niebieskie BMW M3 w poślizgu na zaśnieżonym torze" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/p03.jpg" data-title="Porsche 911 GT2"><img width="1080" height="1440" src="media/photo/p03.jpg" alt="Białe Porsche 911 GT2 przed drewnianą szopą" loading="lazy"></button>
+        <button class="card ph ph--s" data-img="media/photo/p04.jpg" data-title="BMW · noc"><img width="1080" height="1440" src="media/photo/p04.jpg" alt="Czerwone tylne lampy BMW w dymie nocą" loading="lazy"></button>
       </div></div>
       <div class="grid">
-        <button class="card ph ph--l" data-img="media/photo/cle-5.jpg" data-title="Mercedes CLE · zdjęcie 5"><img width="1080" height="1440" src="media/photo/cle-5.jpg" alt="Mercedes CLE z boku za szklaną ścianą" loading="lazy"></button>
-        <button class="card ph ph--l" data-img="media/photo/cle-6.jpg" data-title="Mercedes CLE · zdjęcie 6"><img width="1080" height="1440" src="media/photo/cle-6.jpg" alt="Tył Mercedesa CLE z wydechami" loading="lazy"></button>
-        <button class="card ph ph--l" data-img="media/photo/cle-7.jpg" data-title="Mercedes CLE · zdjęcie 7"><img width="1080" height="1440" src="media/photo/cle-7.jpg" alt="Mercedes CLE od tyłu pod kątem" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/p05.jpg" data-title="BMW M8 · las"><img width="1080" height="1440" src="media/photo/p05.jpg" alt="Czarne BMW M8 na leśnej drodze" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/p06.jpg" data-title="Lexus · zachód słońca"><img width="1080" height="1440" src="media/photo/p06.jpg" alt="Srebrny Lexus odbity w kałuży o zachodzie słońca" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/p07.jpg" data-title="Peugeot 308 · mgła"><img width="1080" height="1440" src="media/photo/p07.jpg" alt="Czarny Peugeot 308 we mglistym lesie" loading="lazy"></button>
+      </div>
+      <div class="grid">
+        <button class="card ph ph--l" data-img="media/photo/p08.jpg" data-title="Audi A6 · fabryka"><img width="1080" height="1440" src="media/photo/p08.jpg" alt="Białe Audi A6 przed ceglaną fabryką pod słońce" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/p09.jpg" data-title="BMW serii 5"><img width="1080" height="1440" src="media/photo/p09.jpg" alt="Czarne BMW serii 5 przy drzewie na trawie" loading="lazy"></button>
+        <button class="card ph ph--l" data-img="media/photo/p10.jpg" data-title="Audi A3 · las"><img width="1080" height="1440" src="media/photo/p10.jpg" alt="Czarne Audi A3 na leśnej drodze" loading="lazy"></button>
       </div>
     </div>
   </section>
